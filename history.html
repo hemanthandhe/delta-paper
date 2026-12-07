@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History - Paper Trader</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="history">
+<div class="bg"><i></i><i></i><i></i></div>
+<header>
+  <h1><span class="logo">&#128200;</span> Paper Trader</h1>
+  <nav><a href="index.html">Live</a><a class="on" href="history.html">History</a></nav>
+  <div class="right">
+    <select id="region" style="width:auto"><option value="india">Delta India</option><option value="global">Delta Global</option></select>
+  </div>
+</header>
+<main>
+  <section class="stats">
+    <div class="card stat"><span>Total P&amp;L</span><b id="hTot">$0.00</b></div>
+    <div class="card stat"><span>Closed trades</span><b id="hN">0</b></div>
+    <div class="card stat"><span>Win rate</span><b id="hWin">0%</b></div>
+    <div class="card stat"><span>Profit factor</span><b id="hPF">0</b></div>
+    <div class="card stat"><span>Best trade</span><b id="hBest">$0.00</b></div>
+    <div class="card stat"><span>Worst trade</span><b id="hWorst">$0.00</b></div>
+  </section>
+
+  <div class="grid3">
+    <section class="card"><h3>Equity curve</h3><div class="chartbox"><canvas id="eqChart"></canvas></div></section>
+    <section class="card"><h3>P&amp;L per trade</h3><div class="chartbox"><canvas id="barChart"></canvas></div></section>
+    <section class="card"><h3>Win / Loss</h3><div class="chartbox"><canvas id="winChart"></canvas></div></section>
+  </div>
+
+  <h2>Trade log</h2>
+  <section class="card">
+    <div class="tools">
+      <button id="expCsv">Export CSV</button>
+      <button id="expJson" class="ghost">Backup JSON</button>
+      <label class="file ghost">Restore JSON<input type="file" id="impJson" accept=".json"></label>
+      <button id="clearAll" class="danger">Clear all</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Symbol</th><th>Entry</th><th>SL</th><th>Targets</th><th>Exits (lots)</th><th>Result</th><th>Opened / Closed</th><th>P&amp;L</th></tr></thead>
+        <tbody id="history"></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="note">Data is stored in this browser (localStorage). Use Backup JSON to keep a copy or move it to another device.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Trading Tracker</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="live">
+<div class="bg"><i></i><i></i><i></i></div>
+<header>
+  <h1><span class="logo">&#128200;</span> Paper Trader</h1>
+  <nav><a class="on" href="index.html">Live</a><a href="history.html">History</a></nav>
+  <div class="right">
+    <span class="live"><i></i>Updated <span id="status">...</span></span>
+    <select id="region" style="width:auto"><option value="india">Delta India</option><option value="global">Delta Global</option></select>
+  </div>
+</header>
+<main>
+  <section class="stats">
+    <div class="card stat"><span>Open P&amp;L</span><b id="sOpen">$0.00</b></div>
+    <div class="card stat"><span>Realized P&amp;L</span><b id="sReal">$0.00</b></div>
+    <div class="card stat"><span>Active trades</span><b id="sAct">0</b></div>
+    <div class="card stat"><span>Win rate</span><b id="sWin">0%</b></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h3>New paper trade
+        <div class="mode-tabs">
+          <button type="button" class="mtab active" data-mode="auto">&#9889; Auto R:R</button>
+          <button type="button" class="mtab" data-mode="manual">Manual</button>
+        </div>
+      </h3>
+
+      <!-- AUTO TRADE PANEL -->
+      <form id="autoForm" autocomplete="off">
+        <div class="full search-wrap">
+          <label>Search Coin (Delta Live Contracts)
+            <div class="search-box">
+              <input id="coinSearch" placeholder="Search BTCUSD, ETHUSD, SOLUSD..." autocomplete="off">
+              <span id="liveTickerBadge" class="ticker-pill hidden">--</span>
+            </div>
+          </label>
+          <div id="coinDropdown" class="dropdown hidden"></div>
+        </div>
+
+        <div class="seg full">
+          <input type="radio" name="autoSide" value="long" id="aLong" checked><label for="aLong">&#9650; Long</label>
+          <input type="radio" name="autoSide" value="short" id="aShort"><label for="aShort">&#9660; Short</label>
+        </div>
+
+        <label>SL Distance (%)
+          <input id="autoSlPct" type="number" step="0.05" min="0.05" max="50" value="1.0" required>
+        </label>
+        <label>Lots (contracts)
+          <input id="autoQty" type="number" step="1" min="1" value="1" required>
+        </label>
+        <label>Leverage (x)
+          <input id="autoLev" type="number" step="1" min="1" value="10">
+        </label>
+        <div class="auto-rule-box">
+          <span>Auto Rules</span>
+          <small>&#10003; T1 1:2 &middot; T2 1:4 &middot; T3 1:5<br>&#10003; SL &rarr; Entry after T1</small>
+        </div>
+
+        <div id="autoLevels" class="full levels-preview"></div>
+
+        <button class="full auto-btn" type="submit" id="btnAutoExecute">
+          <span class="btn-glow"></span>
+          &#9889; Auto Execute Market Order
+        </button>
+      </form>
+
+      <!-- MANUAL TRADE PANEL -->
+      <form id="tradeForm" class="hidden" autocomplete="off">
+        <label class="full">Symbol
+          <input name="symbol" list="syms" placeholder="BTCUSD" required>
+          <datalist id="syms"><option>BTCUSD<option>ETHUSD<option>SOLUSD<option>XRPUSD<option>DOGEUSD<option>BNBUSD<option>LTCUSD</datalist></label>
+        <div class="seg full">
+          <input type="radio" name="side" value="long" id="sLong" checked><label for="sLong">&#9650; Long</label>
+          <input type="radio" name="side" value="short" id="sShort"><label for="sShort">&#9660; Short</label>
+        </div>
+        <label>Entry price<input name="entry" type="number" step="any" required></label>
+        <label>Stop loss<input name="sl" type="number" step="any" required></label>
+        <label>Target 1<input name="t1" type="number" step="any" required></label>
+        <label>Target 2<input name="t2" type="number" step="any"></label>
+        <label>Target 3<input name="t3" type="number" step="any"></label>
+        <label>Lots (contracts)<input name="qty" type="number" step="1" min="1" value="1" required></label>
+        <label>Leverage (x)<input name="lev" type="number" step="1" min="1" value="1"></label>
+        <label class="chk"><input name="moveSL" type="checkbox" checked>SL to entry after T1</label>
+        <button class="full" type="submit">Add paper trade</button>
+      </form>
+
+      <div id="preview"></div>
+      <p id="formMsg"></p>
+    </section>
+
+    <section class="card">
+      <h3>Trade chart
+        <span style="display:flex;gap:6px">
+          <select id="chartSel" style="width:auto"></select>
+          <select id="chartRes" style="width:auto"><option>1m</option><option selected>5m</option><option>15m</option><option>1h</option></select>
+        </span></h3>
+      <div class="chartbox hidden" id="chartBox"><canvas id="tradeChart"></canvas></div>
+      <div class="empty" id="chartEmpty">Search a coin and click Auto Execute, or add a manual trade to view live price levels.</div>
+    </section>
+  </div>
+
+  <h2>Active trades</h2>
+  <div id="active" class="trades"></div>
+  <p class="note">Paper trading only. Prices and candles from Delta Exchange public API. Auto mode enters immediately at live Mark Price with 1:2, 1:4, and 1:5 R:R targets and shifts SL to Entry once T1 is hit.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
